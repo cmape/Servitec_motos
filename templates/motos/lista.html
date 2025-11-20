@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Motos</h2>
+<a class="btn btn-primary mb-2" href="{% url 'motos:crear' %}">Nueva Moto</a>
+<ul class="list-group">
+{% for m in object_list %}
+  <li class="list-group-item"><a href="{% url 'motos:detalle' m.id %}">{{ m.marca }} {{ m.modelo }} — {{ m.placa }}</a></li>
+{% empty %}
+  <li class="list-group-item">No hay motos.</li>
+{% endfor %}
+</ul>
+{% endblock %}

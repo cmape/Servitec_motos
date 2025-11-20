@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Orden #{{ object.id }}</h2>
+<p>Moto: <a href="{% url 'motos:detalle' object.moto.id %}">{{ object.moto }}</a></p>
+<p>Descripción: {{ object.descripcion_problema }}</p>
+<p>Fecha apertura: {{ object.fecha_apertura }}</p>
+<h4>Detalles</h4>
+<ul>
+{% for d in object.detalles.all %}
+  <li>{{ d.servicio }} — {{ d.cantidad }} x {{ d.precio_unit }}</li>
+{% empty %}<li>No hay detalles.</li>{% endfor %}
+</ul>
+{% endblock %}

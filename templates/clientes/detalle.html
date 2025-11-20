@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ object.nombre }}</h2>
+<p>Cédula: {{ object.cedula }}</p>
+<p>Tel: {{ object.telefono }}</p>
+<h4>Motos</h4>
+<ul>
+{% for m in object.motos.all %}
+  <li><a href="{% url 'motos:detalle' m.id %}">{{ m.marca }} {{ m.modelo }} — {{ m.placa }}</a></li>
+{% empty %}<li>No tiene motos.</li>{% endfor %}
+</ul>
+{% endblock %}

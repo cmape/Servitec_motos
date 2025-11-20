@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Clientes</h2>
+<a class="btn btn-primary mb-2" href="{% url 'clientes:crear' %}">Nuevo Cliente</a>
+<ul class="list-group">
+{% for c in object_list %}
+  <li class="list-group-item"><a href="{% url 'clientes:detalle' c.id %}">{{ c.nombre }} — {{ c.cedula }}</a></li>
+{% empty %}
+  <li class="list-group-item">No hay clientes.</li>
+{% endfor %}
+</ul>
+{% endblock %}

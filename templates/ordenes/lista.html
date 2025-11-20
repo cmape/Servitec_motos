@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Órdenes de trabajo</h2>
+<a class="btn btn-primary mb-2" href="{% url 'ordenes:crear' %}">Nueva Orden</a>
+<ul class="list-group">
+{% for o in object_list %}
+  <li class="list-group-item"><a href="{% url 'ordenes:detalle' o.id %}">Orden #{{ o.id }} — {{ o.moto }} — {{ o.cerrado|yesno:"Cerrada,Pendiente" }}</a></li>
+{% empty %}
+  <li class="list-group-item">No hay órdenes.</li>
+{% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ object.marca }} {{ object.modelo }}</h2>
+<p>Placa: {{ object.placa }}</p>
+<p>Cliente: <a href="{% url 'clientes:detalle' object.cliente.id %}">{{ object.cliente.nombre }}</a></p>
+<h4>Órdenes</h4>
+<ul>
+{% for o in object.ordenes.all %}
+  <li><a href="{% url 'ordenes:detalle' o.id %}">Orden #{{ o.id }} — {{ o.get_estado_display|default:o.estado }}</a></li>
+{% empty %}<li>No hay órdenes.</li>{% endfor %}
+</ul>
+{% endblock %}
